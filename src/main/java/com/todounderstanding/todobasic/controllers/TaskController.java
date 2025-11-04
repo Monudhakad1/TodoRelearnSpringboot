@@ -5,8 +5,7 @@ import com.todounderstanding.todobasic.models.Task;
 import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -26,4 +25,20 @@ public class TaskController {
         return "tasks";
     }
 
+    @PostMapping
+    public String createTasks(@RequestParam String title) {
+        taskService.createTasks(title);
+        return "redirect:/tasks";
+    }
+
+    @GetMapping("/{id}/delete")
+    public String deleteTaskById(@PathVariable Long id) {
+        taskService.deleteTaskById(id);
+        return "redirect:/tasks";
+    }
+    @GetMapping("/{id}/toggle")
+    public String toggleTask(@PathVariable Long id) {
+        taskService.toggleTask(id);
+        return "redirect:/tasks";
+    }
 }

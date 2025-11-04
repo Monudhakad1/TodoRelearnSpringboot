@@ -17,4 +17,22 @@ public class TaskServices {
     public List<Task> getTasks() {
        return taskRepo.findAll();
     }
+
+    public void createTasks(String title) {
+        Task task = new Task();
+        task.setTitle(title);
+        task.setCompleted(false);
+        taskRepo.save(task); // saving in database
+
+    }
+
+    public void deleteTaskById(Long id) {
+        taskRepo.deleteById(id);
+    }
+
+    public void toggleTask(Long id){
+        Task task = taskRepo.findById(id).
+                orElseThrow(() -> new IllegalArgumentException("Invalid task id"));
+        task.setCompleted(!task.isCompleted());
+    }
 }
