@@ -36,7 +36,7 @@ public class TaskController {
         taskService.deleteTaskById(id);
         return "redirect:/tasks";
     }
-    @GetMapping("/{id}/toggle")
+    @PostMapping("/{id}/toggle")
     public String toggleTask(@PathVariable Long id) {
         taskService.toggleTask(id);
         return "redirect:/tasks";

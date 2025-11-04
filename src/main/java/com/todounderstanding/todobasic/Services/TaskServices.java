@@ -2,6 +2,7 @@ package com.todounderstanding.todobasic.Services;
 
 import com.todounderstanding.todobasic.models.Task;
 import com.todounderstanding.todobasic.repository.TaskRepo;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
